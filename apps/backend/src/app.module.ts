@@ -3,7 +3,9 @@ import { ConfigModule } from '@nestjs/config';
 import * as Joi from 'joi';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { PagesModule } from './modules/v1/pages/pages.module';
+import { PagesModule } from '@modules/v1/pages/pages.module';
+import { AuthModule } from '@modules/v1/auth/auth.module';
+import { PrismaModule } from '@libs/prisma/prisma.module';
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { PagesModule } from './modules/v1/pages/pages.module';
       }),
     }),
     PagesModule,
+    PrismaModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

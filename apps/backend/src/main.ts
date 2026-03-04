@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import * as cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -37,6 +38,8 @@ async function bootstrap() {
   // --- Port ---
   const port = config.getOrThrow<number>('APPLICATION_PORT');
   const mode = config.getOrThrow<string>('NODE_ENV');
+
+  app.use(cookieParser());
   await app.listen(port);
 
   console.log(`🚀 Backend started at http://localhost:${port}/${globalPrefix}`);
